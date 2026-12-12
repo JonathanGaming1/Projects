@@ -1,0 +1,35 @@
+using System;
+
+namespace P90_49
+{
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine("Enter 3 pairs of question number (1-9) and result (y/n):");
+
+            int q1 = int.Parse(Console.ReadLine());
+            char a1 = char.Parse(Console.ReadLine());
+
+            int q2 = int.Parse(Console.ReadLine());
+            char a2 = char.Parse(Console.ReadLine());
+
+            int q3 = int.Parse(Console.ReadLine());
+            char a3 = char.Parse(Console.ReadLine());
+
+            bool allCorrect = a1 == 'y' && a2 == 'y' && a3 == 'y';
+            bool hasRow1 = q1 <= 3 || q2 <= 3 || q3 <= 3;
+            bool hasRow2 = (q1 >= 4 && q1 <= 6) || (q2 >= 4 && q2 <= 6) || (q3 >= 4 && q3 <= 6);
+            bool hasRow3 = q1 >= 7 || q2 >= 7 || q3 >= 7;
+
+            if (allCorrect && hasRow1 && hasRow2 && hasRow3)
+            {
+                Console.WriteLine("You won the prize");
+            }
+            else
+            {
+                Console.WriteLine("You didn't win any prize");
+            }
+        }
+    }
+}
